@@ -1,0 +1,133 @@
+<!doctype html>
+<html lang="nb">
+  <head>
+    <meta charset="utf-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title><%= pageTitle %></title>
+    <link rel="stylesheet" href="/css/styles.css">
+    <script>
+      window.RADIO_CONFIG = <%- radioConfigJson %>;
+    </script>
+    <script src="/js/player.js" defer></script>
+  </head>
+  <body>
+    <main class="radio-shell">
+      <section class="studio-panel" aria-labelledby="station-title">
+        <div class="station-copy">
+          <p class="eyebrow">Intern direktesending</p>
+          <h1 id="station-title"><%= radio.stationName %></h1>
+          <p id="station-subtitle" class="subtitle"><%= radio.stationSubtitle %></p>
+        </div>
+
+        <div class="status-row" aria-live="polite">
+          <span id="statusPill" class="status-pill is-idle">
+            <span class="status-dot" aria-hidden="true"></span>
+            <span id="statusText">Klar</span>
+          </span>
+          <span id="vpnLabel" class="network-label"><%= radio.vpnName %></span>
+        </div>
+
+        <div class="signal-stage" aria-hidden="true">
+          <canvas id="signalCanvas" width="960" height="420"></canvas>
+          <div class="frequency-strip">
+            <span>88</span>
+            <span>92</span>
+            <span>96</span>
+            <span>100</span>
+            <span>104</span>
+            <span>108</span>
+          </div>
+        </div>
+
+        <div class="player-surface">
+          <button id="playButton" class="play-button" type="button" aria-label="Spill av direktesendingen">
+            <span id="playIcon" class="control-icon play" aria-hidden="true"></span>
+            <span id="playLabel">Spill av</span>
+          </button>
+
+          <div class="live-meta">
+            <strong id="liveBadge">LIVE</strong>
+            <span id="streamLabel"><%= radio.streamLabel %></span>
+          </div>
+
+          <label class="volume-control" for="volumeSlider">
+            <span>Volum</span>
+            <input id="volumeSlider" type="range" min="0" max="100" value="82">
+          </label>
+        </div>
+
+        <details class="stream-settings">
+          <summary>Strøm</summary>
+          <form id="streamForm">
+            <label for="streamUrlInput">Stream-URL</label>
+            <div class="settings-row">
+              <input id="streamUrlInput" name="streamUrl" type="url" inputmode="url" autocomplete="url" required>
+              <button type="submit">Bruk</button>
+              <button id="resetStreamButton" type="button">Nullstill</button>
+            </div>
+          </form>
+        </details>
+
+        <audio id="radioAudio" preload="none" playsinline></audio>
+      </section>
+
+      <section class="solution-info" aria-labelledby="solution-title">
+        <div class="info-copy">
+          <p class="eyebrow">Radioløsning</p>
+          <h2 id="solution-title">Intern radio for skolen</h2>
+          <p class="lead-text"><%= radio.shortDescription %></p>
+          <p><%= radio.explanation %></p>
+          <p><%= radio.accessExplanation %></p>
+        </div>
+
+        <dl class="tech-list" aria-label="Teknisk informasjon">
+          <div>
+            <dt>Nettside</dt>
+            <dd><a href="<%= radio.siteUrl %>"><%= radio.siteUrl %></a></dd>
+          </div>
+          <div>
+            <dt>Server-IP</dt>
+            <dd><%= radio.serverIp %></dd>
+          </div>
+          <div>
+            <dt>Stream-url</dt>
+            <dd><a href="<%= radio.streamUrl %>"><%= radio.streamUrl %></a></dd>
+          </div>
+          <div>
+            <dt>Icecast status</dt>
+            <dd><a href="<%= radio.icecastStatusUrl %>"><%= radio.icecastStatusUrl %></a></dd>
+          </div>
+          <div>
+            <dt>Icecast-port</dt>
+            <dd><%= radio.icecastPort %></dd>
+          </div>
+          <div>
+            <dt>Mountpoint</dt>
+            <dd><%= radio.mountpoint %></dd>
+          </div>
+          <div>
+            <dt>Senderprogram</dt>
+            <dd><%= radio.senderProgram %></dd>
+          </div>
+          <div>
+            <dt>Radioserver</dt>
+            <dd><%= radio.radioServer %></dd>
+          </div>
+          <div>
+            <dt>Tilgang</dt>
+            <dd><%= radio.access %></dd>
+          </div>
+        </dl>
+
+        <div class="flow-panel" aria-labelledby="sketch-title">
+          <h2 id="sketch-title">Enkel skisse</h2>
+          <ol class="flow-strip">
+            <% radio.sketchSteps.forEach((step) => { %>
+              <li><%= step %></li>
+            <% }) %>
+          </ol>
+        </div>
+      </section>
+    </main>
+  </body>
+</html>
